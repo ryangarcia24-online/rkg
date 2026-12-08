@@ -1,245 +1,668 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-
-
-
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Portfolio 2.0</title>
-
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/rkg_logo.jpeg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/rkg_logo.jpeg">
-    <link rel="apple-touch-icon" href="images/rkg_logo.jpeg">
-    <link rel="manifest" href="/site.webmanifest">
-
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG Portfolio 2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8F9FA',
+            ink: '#111315',
+            accent: '#1D4ED8',
+            accentHover: '#1E40AF',
+          },
+        },
+      },
+    };
+  </script>
 </head>
-
-
-<body>
-
-
-
-    <!-- Example: Brand/Logo + Navbar Text -->
-   <nav class="navbar navbar-expand-sm navbar-dark fixed-top navbar-matrix">
-    <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html#Home">
-            <img src="images/rkg_logo.jpeg"
-                 alt="Logo"
-                 width="32"
-                 height="32"
-                 class="rounded matrix-logo" />
-            <span>
-                Ryan Khristen Garcia
-            </span>
+<body id="top" class="bg-canvas text-ink font-sans antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo & Name -->
+        <a
+          href="index.html"
+          class="group inline-flex items-center gap-3 rounded-xl py-1.5 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          aria-label="Ryan Khristen Garcia"
+        >
+          <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm overflow-hidden border border-slate-800">
+            <img
+              src="https://ryangarcia24-online.github.io/rkg/images/logo.png"
+              alt="Logo"
+              class="h-full w-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('brand-svg-fallback').classList.remove('hidden');"
+            />
+            <svg
+              id="brand-svg-fallback"
+              class="hidden h-5 w-5 text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19V5h7a4 4 0 0 1 0 8H4" />
+              <path d="M11 13l4 6" />
+              <circle cx="18" cy="7" r="2" />
+            </svg>
+          </span>
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-ink group-hover:text-accent transition-colors">
+            Ryan Khristen Garcia
+          </span>
         </a>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+          <a href="https://ryangarcia24-online.github.io/rkg/#home" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">
+            Home
+          </a>
+          <a href="https://ryangarcia24-online.github.io/rkg/#resume" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">
+            Resume
+          </a>
+          <a href="https://ryangarcia24-online.github.io/rkg/#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">
+            Projects
+          </a>
+          <a href="https://ryangarcia24-online.github.io/rkg/#portfolio" class="px-3.5 py-2 rounded-lg text-sm font-medium text-accent bg-blue-50/80 hover:bg-blue-100/70 transition-colors">
+            Portfolio
+          </a>
+          <a href="https://ryangarcia24-online.github.io/rkg/#contact" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-ink hover:bg-slate-100 transition-colors">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-3 rounded-xl text-slate-700 hover:text-ink hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
+      </div>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-                <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="index.html#Home">> Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Resume">> Resume</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Projects">> Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Portfolio">> Portfolio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html#Contact">> Contact</a>
-                </li>
-            </ul>
-        </div>
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100">
+        <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
+          <a href="index.html" class="px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:text-ink hover:bg-slate-100 transition-colors">
+            Home
+          </a>
+          <a href="resume.html" class="px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:text-ink hover:bg-slate-100 transition-colors">
+            Resume
+          </a>
+          <a href="projects.html" class="px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:text-ink hover:bg-slate-100 transition-colors">
+            Projects
+          </a>
+          <a href="portfolio.html" class="px-4 py-3 rounded-xl text-sm font-medium text-accent bg-blue-50/80 transition-colors">
+            Portfolio
+          </a>
+          <a href="contact.html" class="px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:text-ink hover:bg-slate-100 transition-colors">
+            Contact
+          </a>
+        </nav>
+      </div>
     </div>
-</nav>
+  </header>
 
-
-    <!-- Image Editing & Layout Design -->
-
-    <section id="" class="text-white py-5">
-
-        <div class="container">
-            <div class="glass-container p-4 p-md-5">
-
-                <h1 class="display-4 fw-bold">My Photography</h1>
-
-
-                <p class="lead mt-3">
-                    My portfolio is a curated collection of authentic moments, from the bustling energy of urban street life to the quiet majesty of the natural world. My photography focuses on light, color, and texture to convey the unique atmosphere and culture of each location.
-                </p>
-
-                <br>
-
-                <div class="container" style="max-width: 900px">
-                    <!-- "demo" class, id="demo", data-bs-ride="carousel" -->
-                    <div id="demo" class="carousel slide carousel-dark" data-bs-ride="carousel">
-
-
-                        <!-- Indicators/dots -->
-                        <div class="carousel-indicators">
-                            <button type="button"
-                                    data-bs-target="#demo"
-                                    data-bs-slide-to="0"
-                                    class="active"
-                                    aria-current="true"
-                                    aria-label="Slide 1"></button>
-                            <button type="button"
-                                    data-bs-target="#demo"
-                                    data-bs-slide-to="1"
-                                    aria-label="Slide 2"></button>
-                            <button type="button"
-                                    data-bs-target="#demo"
-                                    data-bs-slide-to="2"
-                                    aria-label="Slide 3"></button>
-                            <button type="button"
-                                    data-bs-target="#demo"
-                                    data-bs-slide-to="3"
-                                    aria-label="Slide 4"></button>
-                            <button type="button"
-                                    data-bs-target="#demo"
-                                    data-bs-slide-to="4"
-                                    aria-label="Slide 5"></button>
-                        </div>
-
-                        <!-- The slideshow/carousel -->
-                        <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="images\pic1.jpg" class="d-block w-100" />
-                            </div>
-
-                            <div class="carousel-item">
-                                <img src="images\pic2.jpg" class="d-block w-100" />
-                            </div>
-
-                            <div class="carousel-item">
-                                <img src="images\pic3.jpg" alt="Ads" class="d-block w-100" class="d-block w-100" />
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images\pic4.jpg" alt="Logos" class="d-block w-100" class="d-block w-100" />
-                            </div>
-                            <div class="carousel-item">
-                                <img src="images\pic5.jpg" alt="Decal Graphics" class="d-block w-100" class="d-block w-100" />
-                            </div>
-                        </div>
-
-                        <!-- Left and right controls/icons -->
-                        <button class="carousel-control-prev"
-                                type="button"
-                                data-bs-target="#demo"
-                                data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-
-                        </button>
-
-                        <button class="carousel-control-next"
-                                type="button"
-                                data-bs-target="#demo"
-                                data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-
-
-
-                    <div class="col-md-6 d-flex">
-                        <div class="button-container">
-                            <a href="index.html#Portfolio" class="btn btn-primary">BACK TO PORTFOLIO</a>
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <br>
-
-            </div>
-        </div>
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    <!-- Editorial Header & Statement -->
+    <section class="max-w-4xl mb-10 sm:mb-14">
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-ink leading-[1.12] mb-6">
+        My Photography
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed sm:leading-[1.8]">
+        My portfolio is a curated collection of authentic moments, from the bustling energy of urban street life to the quiet majesty of the natural world. My photography focuses on light, color, and texture to convey the unique atmosphere and culture of each location.
+      </p>
     </section>
 
+    <!-- Gallery Showcase Section -->
+    <section aria-label="Portfolio Gallery" class="space-y-6">
+      <!-- Active Showcase Stage -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Visual Frame -->
+          <div
+            id="stage-frame"
+            class="lg:col-span-8 relative min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] bg-slate-100 flex items-center justify-center p-6 sm:p-10 cursor-pointer group select-none"
+            role="button"
+            tabindex="0"
+            aria-label="Inspect current item"
+          >
+            <img
+              id="stage-image"
+              src=""
+              alt=""
+              class="max-h-[360px] w-auto max-w-full object-contain rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+            />
 
- <button id="scrollTopBtn" title="Go to top">&#8593;</button>
+            <!-- Styled Placeholder Frame (shown when external image is unavailable) -->
+            <div
+              id="stage-placeholder"
+              class="hidden w-full max-w-lg aspect-[16/10] rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/60 p-6 sm:p-8 flex flex-col justify-between shadow-inner"
+            >
+              <div class="flex items-center justify-between text-xs font-medium text-slate-400 uppercase tracking-wider">
+                <span id="placeholder-index">01 / 05</span>
+                <span>RKG Portfolio 2.0</span>
+              </div>
+              <div id="placeholder-art" class="my-auto py-4 flex items-center justify-center">
+                <!-- Dynamic SVG graphic per item -->
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-200/70">
+                <span id="placeholder-title" class="font-display font-semibold text-base sm:text-lg text-ink"></span>
+                <span class="text-xs font-medium text-accent">Click to inspect</span>
+              </div>
+            </div>
+          </div>
 
-    <!-- Footer -->
+          <!-- Side Panel with Title, Counter & Controls -->
+          <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200/80 bg-white">
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                <span id="slide-counter">1 / 5</span>
+                <button
+                  id="open-lightbox-btn"
+                  type="button"
+                  class="text-accent hover:text-accentHover underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-1 py-0.5"
+                >
+                  Inspect
+                </button>
+              </div>
+              <h2 id="slide-title" class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                Mugs
+              </h2>
+            </div>
 
-    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+            <!-- Previous & Next Controls + Indicator Dots -->
+            <div class="pt-8 mt-8 border-t border-slate-100 space-y-5">
+              <div id="slide-dots" class="flex items-center gap-2" role="tablist" aria-label="Gallery slides">
+                <!-- Populated dynamically -->
+              </div>
 
+              <div class="flex items-center gap-3">
+                <button
+                  id="prev-btn"
+                  type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-ink hover:bg-slate-50 hover:border-slate-300 active:scale-[0.99] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  aria-label="Previous"
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>Previous</span>
+                </button>
+                <button
+                  id="next-btn"
+                  type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-accent text-sm font-semibold text-white hover:bg-accentHover shadow-sm active:scale-[0.99] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  aria-label="Next"
+                >
+                  <span>Next</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <!-- Thumbnail Selector Strip for All 5 Items -->
+      <div id="thumbnail-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
 
-        <div class="container-fluid justify-content-center navbar-matrix">
-            <span class="navbar-text text-center">
+    <!-- Bottom Action Bar -->
+    <div class="mt-12 sm:mt-16 pt-8 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+      <a
+        href="https://ryangarcia24-online.github.io/rkg/#portfolio"
+        class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-ink text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:bg-slate-800 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      >
+        BACK TO PORTFOLIO
+      </a>
 
-                &copy; 2026 Ryan Khristen Garcia. All rights reserved.
+      <a
+        href="#top"
+        id="back-to-top"
+        class="inline-flex items-center justify-center h-12 w-12 rounded-full border border-slate-200 bg-white text-ink text-lg font-semibold shadow-sm hover:border-accent hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        aria-label="Back to top"
+      >
+        ↑
+      </a>
+    </div>
+  </main>
 
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-500 text-center sm:text-left">
+        © 2026 Ryan Khristen Garcia. All rights reserved.
+      </p>
+      <a
+        href="#top"
+        class="inline-flex items-center justify-center h-10 w-10 rounded-full border border-slate-200 text-slate-700 hover:text-accent hover:border-accent transition-colors text-base font-semibold"
+        aria-label="Back to top"
+      >
+        ↑
+      </a>
+    </div>
+  </footer>
 
-            </span>
+  <!-- Lightbox / Focus Modal -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <span id="lightbox-counter" class="text-xs font-semibold uppercase tracking-wider text-slate-400"></span>
+          <h3 id="lightbox-title" class="font-display text-lg sm:text-xl font-bold text-ink"></h3>
+        </div>
+        <button
+          id="close-lightbox-btn"
+          type="button"
+          class="p-2.5 rounded-xl text-slate-500 hover:text-ink hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          aria-label="Close preview"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
+      <div class="p-6 sm:p-10 bg-slate-50 flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
+        <img
+          id="lightbox-image"
+          src=""
+          alt=""
+          class="max-h-[60vh] w-auto max-w-full object-contain rounded-2xl shadow-sm"
+        />
+        <div
+          id="lightbox-placeholder"
+          class="hidden w-full max-w-xl aspect-[16/10] rounded-2xl border border-slate-200 bg-white p-8 flex flex-col justify-between shadow-sm"
+        >
+          <div class="flex items-center justify-between text-xs font-medium text-slate-400 uppercase tracking-wider">
+            <span id="lightbox-placeholder-index"></span>
+            <span>RKG Portfolio 2.0</span>
+          </div>
+          <div id="lightbox-placeholder-art" class="my-auto py-4 flex items-center justify-center"></div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <span id="lightbox-placeholder-title" class="font-display font-semibold text-lg text-ink"></span>
+          </div>
+        </div>
+      </div>
 
+      <div class="flex items-center justify-between px-6 py-4 bg-white border-t border-slate-100 gap-3">
+        <button
+          id="lightbox-prev-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-ink hover:bg-slate-50 transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Previous</span>
+        </button>
+        <button
+          id="lightbox-next-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-sm font-semibold text-white hover:bg-accentHover transition-colors"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
+  <script>
+    (function () {
+      const BASE_URL = 'https://ryangarcia24-online.github.io/rkg/';
 
+      // Portfolio items in exact original sequence
+      const items = [
+        {
+          title: 'Pic 1',
+          candidates: [
+            BASE_URL + 'images/pic1.jpg',
+            BASE_URL + 'images/pic1.png',
+            BASE_URL + 'assets/pic1.jpg',
+            BASE_URL + 'pic1.jpg',
+          ],
+          svg: `
+            <svg class="w-28 h-24 text-accent" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="24" y="24" width="54" height="52" rx="10" class="fill-blue-50" />
+              <path d="M78 34h10a10 10 0 0 1 0 20H78" />
+              <path d="M40 14c0 4-4 5-4 8" class="text-slate-400" />
+              <path d="M52 12c0 4-4 5-4 8" class="text-slate-400" />
+              <path d="M64 14c0 4-4 5-4 8" class="text-slate-400" />
+            </svg>
+          `,
+        },
+        {
+          title: 'Pic 2',
+          candidates: [
+            BASE_URL + 'images/pic2.jpg',
+            BASE_URL + 'images/pic2.png',
+            BASE_URL + 'images/pic2.jpg',
+            BASE_URL + 'pic2.jpg',
+          ],
+          svg: `
+            <svg class="w-32 h-24 text-accent" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="20" y="20" width="100" height="56" rx="10" class="fill-blue-50" />
+              <circle cx="42" cy="48" r="10" class="fill-white" />
+              <line x1="62" y1="40" x2="102" y2="40" />
+              <line x1="62" y1="50" x2="90" y2="50" class="text-slate-400" />
+              <line x1="62" y1="58" x2="80" y2="58" class="text-slate-400" />
+            </svg>
+          `,
+        },
+        {
+          title: 'Pic 3',
+          candidates: [
+            BASE_URL + 'images/pic3.jpg',
+            BASE_URL + 'images/pic3.png',
+            BASE_URL + 'assets/pic3.jpg',
+            BASE_URL + 'pic3.jpg',
+          ],
+          svg: `
+            <svg class="w-32 h-24 text-accent" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="22" y="16" width="96" height="64" rx="10" class="fill-blue-50" />
+              <rect x="34" y="28" width="44" height="40" rx="6" class="fill-white" />
+              <line x1="88" y1="34" x2="106" y2="34" />
+              <line x1="88" y1="44" x2="104" y2="44" class="text-slate-400" />
+              <rect x="88" y="54" width="18" height="10" rx="3" class="fill-blue-600 stroke-blue-600" />
+            </svg>
+          `,
+        },
+        {
+          title: 'Pic 4',
+          candidates: [
+            BASE_URL + 'images/pic4.jpg',
+            BASE_URL + 'images/pic4.png',
+            BASE_URL + 'assets/pic4.jpg',
+            BASE_URL + 'pic4.jpg',
+          ],
+          svg: `
+            <svg class="w-32 h-24 text-accent" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="48,22 72,66 24,66" class="fill-blue-50" />
+              <circle cx="96" cy="48" r="22" class="fill-white" />
+              <path d="M88 48l6 6 10-12" />
+            </svg>
+          `,
+        },
+        {
+          title: 'Pic 5',
+          candidates: [
+            BASE_URL + 'images/pic5.jpg',
+            BASE_URL + 'images/pic5.jpg',
+            BASE_URL + 'images/pic5.png',
+            BASE_URL + 'pic5.jpg',
+          ],
+          svg: `
+            <svg class="w-32 h-24 text-accent" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 62c18-24 38-34 62-34 14 0 26 4 34 10-12 10-20 22-24 34-24-4-48-6-72-10z" class="fill-blue-50" />
+              <path d="M36 52c14-12 30-18 48-18" class="text-slate-400" />
+            </svg>
+          `,
+        },
+      ];
 
+      let currentIndex = 0;
 
+      // DOM References
+      const stageImage = document.getElementById('stage-image');
+      const stagePlaceholder = document.getElementById('stage-placeholder');
+      const stageFrame = document.getElementById('stage-frame');
+      const placeholderIndex = document.getElementById('placeholder-index');
+      const placeholderArt = document.getElementById('placeholder-art');
+      const placeholderTitle = document.getElementById('placeholder-title');
+      const slideCounter = document.getElementById('slide-counter');
+      const slideTitle = document.getElementById('slide-title');
+      const slideDots = document.getElementById('slide-dots');
+      const thumbnailGrid = document.getElementById('thumbnail-grid');
 
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const openLightboxBtn = document.getElementById('open-lightbox-btn');
 
-<script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+      // Lightbox References
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const lightboxPlaceholder = document.getElementById('lightbox-placeholder');
+      const lightboxPlaceholderIndex = document.getElementById('lightbox-placeholder-index');
+      const lightboxPlaceholderArt = document.getElementById('lightbox-placeholder-art');
+      const lightboxPlaceholderTitle = document.getElementById('lightbox-placeholder-title');
+      const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+      const lightboxPrevBtn = document.getElementById('lightbox-prev-btn');
+      const lightboxNextBtn = document.getElementById('lightbox-next-btn');
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+      // Mobile Menu References
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            </script>
+      /**
+       * Attempts to load candidate image URLs sequentially for a given <img> element,
+       * falling back to the styled placeholder frame if none load.
+       */
+      function loadCandidateImage(imgEl, placeholderEl, candidates, altText, onResult) {
+        let attempt = 0;
+        imgEl.alt = altText;
+
+        function tryNext() {
+          if (attempt >= candidates.length) {
+            imgEl.classList.add('hidden');
+            placeholderEl.classList.remove('hidden');
+            if (typeof onResult === 'function') onResult(false);
+            return;
+          }
+          const url = candidates[attempt++];
+          imgEl.onload = function () {
+            placeholderEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+            if (typeof onResult === 'function') onResult(true);
+          };
+          imgEl.onerror = tryNext;
+          imgEl.src = url;
+        }
+
+        tryNext();
+      }
+
+      function formatCounter(index) {
+        return `${index + 1} / ${items.length}`;
+      }
+
+      function formatPaddedIndex(index) {
+        return `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      }
+
+      function renderDots() {
+        slideDots.innerHTML = '';
+        items.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', item.title);
+          btn.className =
+            idx === currentIndex
+              ? 'h-2.5 w-8 rounded-full bg-accent transition-all'
+              : 'h-2.5 w-2.5 rounded-full bg-slate-200 hover:bg-slate-300 transition-all';
+          btn.addEventListener('click', () => setSlide(idx));
+          slideDots.appendChild(btn);
+        });
+      }
+
+      function renderThumbnails() {
+        thumbnailGrid.innerHTML = '';
+        items.forEach((item, idx) => {
+          const isActive = idx === currentIndex;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `group text-left rounded-2xl border p-4 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            isActive
+              ? 'bg-white border-accent ring-2 ring-accent/20 shadow-sm'
+              : 'bg-white/80 border-slate-200/90 hover:bg-white hover:border-slate-300'
+          }`;
+
+          card.innerHTML = `
+            <div class="aspect-[16/10] w-full rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden mb-3 p-2 relative">
+              <img alt="${item.title}" class="thumb-img hidden max-h-full max-w-full object-contain rounded-lg" />
+              <div class="thumb-fallback flex flex-col items-center justify-center text-accent">
+                ${item.svg}
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display font-semibold text-sm truncate ${isActive ? 'text-accent' : 'text-ink group-hover:text-accent'} transition-colors">
+                ${item.title}
+              </span>
+              <span class="text-xs font-medium text-slate-400 shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+            </div>
+          `;
+
+          const thumbImg = card.querySelector('.thumb-img');
+          const thumbFallback = card.querySelector('.thumb-fallback');
+          loadCandidateImage(thumbImg, thumbFallback, item.candidates, item.title);
+
+          card.addEventListener('click', () => setSlide(idx));
+          thumbnailGrid.appendChild(card);
+        });
+      }
+
+      function updateLightboxContent() {
+        const item = items[currentIndex];
+        lightboxTitle.textContent = item.title;
+        lightboxCounter.textContent = formatCounter(currentIndex);
+        lightboxPlaceholderIndex.textContent = formatPaddedIndex(currentIndex);
+        lightboxPlaceholderArt.innerHTML = item.svg;
+        lightboxPlaceholderTitle.textContent = item.title;
+
+        loadCandidateImage(lightboxImage, lightboxPlaceholder, item.candidates, item.title);
+      }
+
+      function setSlide(index) {
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+
+        slideTitle.textContent = item.title;
+        slideCounter.textContent = formatCounter(currentIndex);
+        placeholderIndex.textContent = formatPaddedIndex(currentIndex);
+        placeholderArt.innerHTML = item.svg;
+        placeholderTitle.textContent = item.title;
+
+        loadCandidateImage(stageImage, stagePlaceholder, item.candidates, item.title);
+        renderDots();
+        renderThumbnails();
+
+        if (!lightboxModal.classList.contains('hidden')) {
+          updateLightboxContent();
+        }
+      }
+
+      function openLightbox() {
+        updateLightboxContent();
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        closeLightboxBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // Event Listeners
+      prevBtn.addEventListener('click', () => setSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => setSlide(currentIndex + 1));
+      openLightboxBtn.addEventListener('click', openLightbox);
+
+      stageFrame.addEventListener('click', openLightbox);
+      stageFrame.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox();
+        }
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxPrevBtn.addEventListener('click', () => setSlide(currentIndex - 1));
+      lightboxNextBtn.addEventListener('click', () => setSlide(currentIndex + 1));
+
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightboxModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') setSlide(currentIndex - 1);
+          if (e.key === 'ArrowRight') setSlide(currentIndex + 1);
+        }
+      });
+
+      // Touch swipe support on main stage
+      let touchStartX = 0;
+      stageFrame.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          touchStartX = e.changedTouches[0].clientX;
+        }
+      }, { passive: true });
+
+      stageFrame.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          const touchEndX = e.changedTouches[0].clientX;
+          const deltaX = touchEndX - touchStartX;
+          if (Math.abs(deltaX) > 45) {
+            if (deltaX < 0) {
+              setSlide(currentIndex + 1);
+            } else {
+              setSlide(currentIndex - 1);
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Mobile menu toggle
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        mobileNav.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden');
+        menuIconClose.classList.toggle('hidden');
+      });
+
+      // Initialize
+      setSlide(0);
+    })();
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-            <!-- Bootstrap 5 JS (CDN) -->
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
